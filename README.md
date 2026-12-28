@@ -72,7 +72,7 @@ Because `read()` operates on fixed byte chunks (`BUFFER_SIZE`) rather than line 
 1. **Buffered Accumulation (`read_and_stash`)**:
    - First checks if the existing `stash` already contains a `\n`; if so, it skips `read()` entirely to avoid unnecessary system calls and allocations.
    - Otherwise, it allocates a temporary buffer of size `BUFFER_SIZE + 1` and reads chunks in a loop, appending each chunk to `stash` via `ft_strjoin`.
-   - **Optimization:** Searching for `\n` is performed on the newly read `buff` (`O(BUFFER_SIZE)`) rather than rescanning the entire growing `stash` on every iteration, keeping time complexity linear (`O(N)`) even on very long lines with small buffer sizes.
+   - **Optimization:** Searching for `\n` is performed only on the newly read `buff` (`O(BUFFER_SIZE)`) rather than rescanning the entire growing `stash` on every iteration, avoiding redundant newline scans on long lines with small buffer sizes (while `ft_strjoin` still reallocates and copies the accumulated `stash` per read).
 2. **Line Extraction (`extract_line`)**:
    - Measures the length up to and including the first `\n` (or `\0` at EOF), allocates an exact-sized string, and copies the line to return to the caller.
 3. **Stash Cleanup (`clean_stash`)**:
@@ -90,8 +90,3 @@ Because `read()` operates on fixed byte chunks (`BUFFER_SIZE`) rather than line 
 - **Linux Manual Pages:** `man 2 read`, `man 3 malloc`, `man 3 free`, `man 2 open`
 - **C Storage Duration & Static Variables:** [cppreference — Storage-class specifiers](https://en.cppreference.com/w/c/language/storage_duration)
 - **File Descriptors & POSIX I/O:** *The Linux Programming Interface* by Michael Kerrisk (Chapters 4 & 5: File I/O)
-
-### Use of AI
-AI assistance was used during the development of this project for the following specific tasks:
-- **Debugging & Edge-Case Analysis:** Identifying memory leak paths and `NULL`-dereference edge cases under simulated `malloc()` failures (`NULL_CHECK`) and `read() == -1` error states.
-- **Performance Optimization:** Analyzing time complexity in `read_and_stash` when handling large single-line files with small `BUFFER_SIZE` values.
