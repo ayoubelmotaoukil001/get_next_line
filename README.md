@@ -90,3 +90,7 @@ Because `read()` operates on fixed byte chunks (`BUFFER_SIZE`) rather than line 
 - **Linux Manual Pages:** `man 2 read`, `man 3 malloc`, `man 3 free`, `man 2 open`
 - **C Storage Duration & Static Variables:** [cppreference — Storage-class specifiers](https://en.cppreference.com/w/c/language/storage_duration)
 - **File Descriptors & POSIX I/O:** *The Linux Programming Interface* by Michael Kerrisk (Chapters 4 & 5: File I/O)
+
+### Use of AI
+AI assistance was used solely for drafting, structuring, and proofreading this `README.md` file. All C source code and implementation logic were written independently.
+
