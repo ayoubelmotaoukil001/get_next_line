@@ -6,7 +6,7 @@
 /*   By: ael-mota <ael-mota@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 05:24:25 by ael-mota          #+#    #+#             */
-/*   Updated: 2026/12/12 10:39:14 by ael-mota         ###   ########.fr       */
+/*   Updated: 2026/12/28 02:08:00 by ael-mota         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ char	*read_and_stash(int fd, char *stash)
 
 	if (ft_strchr(stash, '\n'))
 		return (stash);
-	buff = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	buff = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
 	if (!buff)
 		return (free(stash), NULL);
 	bytes_read = 1;
